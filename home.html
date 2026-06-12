@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ale Tech-solutions - Future of Business & Technology</title>
+    <link rel="stylesheet" href="cssall.min.css">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f; --bg-secondary: #12121a;
+            --glass-bg: rgba(18, 18, 30, 0.7); --glass-border: rgba(0, 255, 255, 0.15);
+            --neon-cyan: #00f0ff; --neon-purple: #b44dff; --neon-pink: #ff2d95;
+            --neon-green: #39ff14; --text-primary: #e0e0e0; --text-secondary: #a0a0b0;
+            --text-dim: #6a6a7a; --glow-cyan: 0 0 20px rgba(0, 240, 255, 0.4), 0 0 40px rgba(0, 240, 255, 0.2);
+            --container-max: 1400px;
+        }
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;background:var(--bg-primary);color:var(--text-primary);overflow-x:hidden;line-height:1.6;-webkit-font-smoothing:antialiased;}
+        .bg-grid{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.03;background-image:linear-gradient(rgba(0,240,255,0.5)1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,0.5)1px,transparent 1px);background-size:60px 60px;animation:gridMove 20s linear infinite;}
+        @keyframes gridMove{0%{transform:translate(0,0)}100%{transform:translate(60px,60px)}}
+        .navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:1rem clamp(1rem,3vw,2rem);transition:all 0.4s ease;background:var(--glass-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border);}
+        .nav-inner{max-width:var(--container-max);margin:0 auto;display:flex;justify-content:space-between;align-items:center;}
+        .logo{display:flex;align-items:center;gap:0.5rem;cursor:pointer;z-index:1001;text-decoration:none;}
+        .logo-icon{width:100px;height:100px;border:2px solid var(--neon-cyan);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--neon-cyan);box-shadow:var(--glow-cyan);animation:logoPulse 3s infinite;}
+        @keyframes logoPulse{0%,100%{box-shadow:0 0 20px rgba(0,240,255,0.4)}50%{box-shadow:0 0 35px rgba(0,240,255,0.7)}}
+        .logo-text{font-size:1.4rem;font-weight:800;background:linear-gradient(135deg,var(--neon-cyan),var(--neon-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+        .nav-links{display:flex;gap:1.8rem;align-items:center;list-style:none;}
+        .nav-links a{color:var(--text-secondary);text-decoration:none;font-weight:500;font-size:0.9rem;transition:all 0.3s ease;cursor:pointer;white-space:nowrap;position:relative;}
+        .nav-links a::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:2px;background:var(--neon-cyan);transition:width 0.3s ease;}
+        .nav-links a:hover,.nav-links a.active{color:var(--neon-cyan);}
+        .nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+        .btn-nav{padding:0.45rem 1.2rem;border-radius:50px;font-weight:600;font-size:0.85rem;cursor:pointer;white-space:nowrap;display:inline-block;transition:all 0.3s ease;}
+        .btn-login{color:var(--neon-cyan);border:2px solid var(--neon-cyan);background:transparent;}
+        .btn-login:hover{background:var(--neon-cyan);color:#000;}
+        .btn-register{background:linear-gradient(135deg,var(--neon-purple),var(--neon-pink));color:white;}
+        .user-nav-item{display:flex;align-items:center;gap:0.5rem;cursor:pointer;position:relative;}
+        .user-nav-avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;border:2px solid var(--neon-cyan);box-shadow:0 0 12px rgba(0,240,255,0.2);}
+        .user-dropdown{display:none;position:absolute;top:100%;right:0;margin-top:0.5rem;background:var(--bg-secondary);border:1px solid var(--glass-border);border-radius:12px;padding:0.5rem;min-width:200px;box-shadow:0 10px 40px rgba(0,0,0,0.6);z-index:1002;}
+        .user-dropdown.active{display:block;animation:fadeIn 0.2s ease;}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+        .user-dropdown a{display:flex;align-items:center;gap:0.6rem;padding:0.6rem 1rem;color:var(--text-secondary);border-radius:8px;font-size:0.85rem;cursor:pointer;transition:all 0.3s ease;}
+        .user-dropdown a:hover{background:rgba(0,240,255,0.1);color:var(--neon-cyan);}
+        .dropdown-divider{border-top:1px solid var(--glass-border);margin:0.3rem 0;}
+        .user-dropdown .user-name-display{padding:0.6rem 1rem;color:var(--text-primary);font-weight:600;font-size:0.85rem;}
+        .user-dropdown .user-email-display{padding:0 1rem 0.6rem;color:var(--text-dim);font-size:0.75rem;}
+        .mobile-menu-btn{display:none;background:none;border:none;color:var(--text-primary);font-size:1.5rem;cursor:pointer;z-index:1001;}
+        .menu-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:998;}
+        .menu-overlay.active{display:block;}
+        .hero{min-height:100vh;display:flex;align-items:center;padding:6rem clamp(1rem,3vw,2rem) 3rem;position:relative;}
+        .hero-content{max-width:var(--container-max);margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;position:relative;z-index:2;}
+        .hero-text{animation:fadeInUp 1s ease;}
+        @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+        .welcome-back{display:none;background:var(--glass-bg);border:1px solid var(--neon-cyan);border-radius:14px;padding:0.8rem 1.2rem;margin-bottom:1.5rem;align-items:center;gap:0.8rem;}
+        .welcome-back.show{display:flex;}
+        .wb-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;border:2px solid var(--neon-cyan);}
+        .wb-text h4{font-size:0.9rem;}
+        .wb-text span{font-size:0.78rem;color:var(--text-dim);}
+        .hero-badge{display:inline-block;padding:0.4rem 1.2rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:50px;font-size:0.8rem;color:var(--neon-cyan);margin-bottom:1.5rem;letter-spacing:1px;}
+        .hero-title{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:900;line-height:1.15;margin-bottom:1.2rem;}
+        .hero-title .highlight{background:linear-gradient(135deg,var(--neon-cyan),var(--neon-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+        .hero-description{font-size:1.05rem;color:var(--text-secondary);margin-bottom:2rem;max-width:480px;}
+        .hero-buttons{display:flex;gap:0.8rem;flex-wrap:wrap;}
+        .btn-primary{padding:0.8rem 2rem;background:linear-gradient(135deg,var(--neon-cyan),#0099ff);color:#000;border:none;border-radius:50px;font-weight:700;font-size:0.95rem;cursor:pointer;transition:all 0.3s ease;box-shadow:0 0 25px rgba(0,240,255,0.3);display:inline-flex;align-items:center;gap:0.5rem;}
+        .btn-primary:hover{box-shadow:0 0 40px rgba(0,240,255,0.5);transform:translateY(-2px);}
+        .btn-secondary{padding:0.8rem 2rem;background:transparent;color:var(--neon-cyan);border:2px solid var(--neon-cyan);border-radius:50px;font-weight:600;font-size:0.95rem;cursor:pointer;transition:all 0.3s ease;display:inline-flex;align-items:center;gap:0.5rem;}
+        .btn-secondary:hover{background:rgba(0,240,255,0.1);}
+        .hero-visual{animation:fadeInUp 1s ease 0.2s both;}
+        .glass-card{background:var(--glass-bg);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:20px;padding:1.5rem;box-shadow:0 8px 40px rgba(0,0,0,0.4);}
+        .floating-3d{width:100%;height:450px;border-radius:16px;display:flex;align-items:center;justify-content:center;animation:float3D 6s ease-in-out infinite;}
+        @keyframes float3D{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+        .floating-3d .icon-large{font-size:6rem;color:var(--neon-cyan);filter:drop-shadow(0 0 30px rgba(0,240,255,0.5));animation:iconPulse 2s infinite;}
+        @keyframes iconPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+        .stat-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:0.8rem;margin-top:1.2rem;}
+        .stat-card{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:14px;padding:1rem;text-align:center;transition:all 0.3s ease;}
+        .stat-card:hover{border-color:var(--neon-cyan);transform:translateY(-3px);}
+        .stat-number{font-size:1.6rem;font-weight:800;background:linear-gradient(135deg,var(--neon-cyan),var(--neon-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+        .stat-label{font-size:0.75rem;color:var(--text-dim);margin-top:0.2rem;}
+        .features{padding:4rem clamp(1rem,3vw,2rem);position:relative;z-index:2;}
+        .section-header{text-align:center;margin-bottom:3rem;}
+        .section-tag{display:inline-block;padding:0.3rem 1rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:50px;font-size:0.8rem;color:var(--neon-purple);margin-bottom:1rem;letter-spacing:2px;text-transform:uppercase;}
+        .section-title{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;margin-bottom:0.8rem;}
+        .section-subtitle{color:var(--text-secondary);font-size:1rem;max-width:550px;margin:0 auto;}
+        .features-grid{max-width:var(--container-max);margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;}
+        .feature-card{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:16px;padding:1.8rem;transition:all 0.3s ease;cursor:pointer;}
+        .feature-card:hover{border-color:var(--neon-cyan);transform:translateY(-6px);box-shadow:0 15px 40px rgba(0,0,0,0.4);}
+        .feature-icon{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1.2rem;}
+        .feature-icon.cyan{background:rgba(0,240,255,0.15);color:var(--neon-cyan);}
+        .feature-icon.purple{background:rgba(180,77,255,0.15);color:var(--neon-purple);}
+        .feature-icon.pink{background:rgba(255,45,149,0.15);color:var(--neon-pink);}
+        .feature-icon.green{background:rgba(57,255,20,0.15);color:var(--neon-green);}
+        .feature-card h3{font-size:1.15rem;margin-bottom:0.5rem;}
+        .feature-card p{color:var(--text-secondary);font-size:0.9rem;line-height:1.6;}
+        .cta-section{padding:4rem clamp(1rem,3vw,2rem);text-align:center;}
+        .cta-card{max-width:700px;margin:0 auto;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:24px;padding:3rem 2rem;}
+        .cta-card h2{font-size:2rem;font-weight:800;margin-bottom:0.8rem;}
+        .cta-card p{color:var(--text-secondary);margin-bottom:1.5rem;}
+        .footer{padding:3rem clamp(1rem,3vw,2rem) 1.5rem;border-top:1px solid var(--glass-border);}
+        .footer-grid{max-width:var(--container-max);margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2rem;}
+        .footer-col h4{color:var(--neon-cyan);margin-bottom:1rem;font-size:1rem;}
+        .footer-col a{display:block;color:var(--text-dim);cursor:pointer;margin-bottom:0.5rem;font-size:0.85rem;transition:color 0.3s ease;}
+        .footer-col a:hover{color:var(--neon-cyan);}
+        .footer-bottom{max-width:var(--container-max);margin:2rem auto 0;padding-top:1.5rem;border-top:1px solid var(--glass-border);text-align:center;color:var(--text-dim);font-size:0.8rem;}
+        .social-links{display:flex;gap:0.6rem;margin-top:0.8rem;}
+        .social-links a{width:35px;height:35px;border-radius:50%;background:var(--glass-bg);border:1px solid var(--glass-border);display:flex;align-items:center;justify-content:center;color:var(--text-secondary);transition:all 0.3s ease;}
+        .social-links a:hover{border-color:var(--neon-cyan);color:var(--neon-cyan);}
+        .whatsapp-float{position:fixed;bottom:1.5rem;right:1.5rem;z-index:999;width:55px;height:55px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:white;text-decoration:none;box-shadow:0 8px 25px rgba(37,211,102,0.4);animation:bounce 2s infinite;}
+        @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+        .toast{position:fixed;top:1.5rem;right:1.5rem;z-index:3000;padding:0.8rem 1.5rem;border-radius:10px;background:var(--glass-bg);border:1px solid var(--neon-cyan);color:var(--neon-cyan);font-weight:600;font-size:0.85rem;display:none;align-items:center;gap:0.5rem;box-shadow:0 0 25px rgba(0,240,255,0.2);}
+        .toast.show{display:flex;animation:slideIn 0.3s ease;}
+        @keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+        .modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:2000;display:none;align-items:center;justify-content:center;}
+        .modal-overlay.active{display:flex;}
+        .modal{background:var(--bg-secondary);border:1px solid var(--glass-border);border-radius:20px;padding:2rem;max-width:420px;width:90%;position:relative;}
+        .modal-close{position:absolute;top:0.8rem;right:0.8rem;background:none;border:none;color:var(--text-primary);font-size:1.2rem;cursor:pointer;}
+        .modal h3{font-size:1.2rem;margin-bottom:1.5rem;text-align:center;}
+        .form-group{margin-bottom:1rem;}
+        .form-group label{display:block;margin-bottom:0.3rem;color:var(--text-secondary);font-size:0.8rem;}
+        .form-group input{width:100%;padding:0.65rem 0.9rem;background:rgba(255,255,255,0.05);border:1px solid var(--glass-border);border-radius:8px;color:var(--text-primary);font-size:0.9rem;outline:none;}
+        .form-group input:focus{border-color:var(--neon-cyan);}
+        .form-actions{display:flex;gap:0.8rem;margin-top:1.2rem;}
+        .form-actions button{flex:1;}
+        @media(max-width:1024px){.hero-content{grid-template-columns:1fr;text-align:center;}.hero-description{margin:0 auto 2rem;}.hero-buttons{justify-content:center;}.hero-visual{order:-1;max-width:450px;margin:0 auto;width:100%;}.floating-3d{height:220px;}}
+        @media(max-width:768px){.nav-links{display:flex;position:fixed;top:0;right:-100%;width:80%;height:100vh;background:var(--bg-secondary);flex-direction:column;padding:5rem 2rem 2rem;gap:1rem;border-left:1px solid var(--glass-border);transition:right 0.3s ease;z-index:999;}.nav-links.active{right:0;}.mobile-menu-btn{display:block;}.features-grid{grid-template-columns:1fr;}}
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <div class="toast" id="toast"><i class="fas fa-info-circle"></i><span id="toastMessage"></span></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <div class="logo" onclick="navigateTo('home')">
+                <div class="logo-icon"><img src="aletech-logo.png" class="logo-icon"></div>
+                <span class="logo-text">Ale Tech-solutions</span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a class="active" onclick="navigateTo('home')">Home</a></li>
+                <li><a onclick="navigateTo('services')">Services</a></li>
+                <li><a onclick="navigateTo('directory')">Directory</a></li>
+                <li><a onclick="navigateTo('blog')">Blog</a></li>
+                <li><a onclick="navigateTo('about')">About</a></li>
+                <li><a onclick="navigateTo('contact')">Contact</a></li>
+                
+                
+                <li id="navUserAvatar" style="display:none;">
+                    <div class="user-nav-item">
+                        <div class="user-nav-avatar" id="navAvatar" style="background:rgba(0,240,255,0.15);color:var(--neon-cyan);" onclick="toggleDropdown(event)">
+                            <span id="navInitials">U</span>
+                        </div>
+                        <div class="user-dropdown" id="userDropdown">
+                            <div class="user-name-display" id="dropdownName">User</div>
+                            <div class="user-email-display" id="dropdownEmail">user@email.com</div>
+                            <div class="dropdown-divider"></div>
+                            <a onclick="navigateTo('user-dashboard')"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                            <a onclick="navigateTo('user-dashboard')"><i class="fas fa-building"></i> My Businesses</a>
+                            <a onclick="navigateTo('user-dashboard')"><i class="fas fa-heart"></i> Favorites</a>
+                            <div class="dropdown-divider"></div>
+                            <a onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="welcome-back" id="welcomeBackBanner">
+                    <div class="wb-avatar" id="wbAvatar" style="background:rgba(0,240,255,0.15);color:var(--neon-cyan);"><span id="wbInitials">U</span></div>
+                    <div class="wb-text"><h4>Welcome back, <span id="wbName" style="color:var(--neon-cyan);">User</span>!</h4><span>Continue your journey</span></div>
+                </div>
+                <span class="hero-badge"><i class="fas fa-rocket"></i> Malawi's #1 Tech Platform</span>
+                <h1 class="hero-title">Build Your <span class="highlight">Digital Empire</span> With Us</h1>
+                <p class="hero-description" id="heroDescription">Discover tech services, promote your business, and connect with opportunities.</p>
+                <div class="hero-buttons" id="heroButtons">
+                    <a class="btn-primary" onclick="navigateTo('services')"><i class="fas fa-search"></i> Explore Services</a>
+                    <a class="btn-secondary" onclick="navigateTo('directory')"><i class="fas fa-store"></i> Browse Directory</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="glass-card">
+                    <img src="pictures/HERO-PIC.png" alt="hero pic" class="floating-3d">
+                    <div class="stat-cards">
+                        <div class="stat-card"><div class="stat-number">500+</div><div class="stat-label">Businesses</div></div>
+                        <div class="stat-card"><div class="stat-number">10K+</div><div class="stat-label">Users</div></div>
+                        <div class="stat-card"><div class="stat-number">24/7</div><div class="stat-label">Support</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="section-header"><span class="section-tag">Why Choose Us</span><h2 class="section-title">Powerful Features</h2><p class="section-subtitle">Everything you need to grow your tech presence</p></div>
+        <div class="features-grid">
+            <div class="feature-card"><a onclick="navigateTo('directory')"><div class="feature-icon cyan"><i class="fas fa-store"></i></div><h3>Business Directory</h3><p>List and discover businesses across Malawi.</p></div></a>
+            <div class="feature-card"><div class="feature-icon purple"><i class="fas fa-robot"></i></div><h3>AI Assistant</h3><p>24/7 intelligent chatbot support.</p></div>
+            <div class="feature-card"><div class="feature-icon pink"><i class="fas fa-bullhorn"></i></div><h3>Advertising</h3><p>Promote your products effectively.</p></div>
+            <div class="feature-card"><a onclick="navigateTo('blog')"><div class="feature-icon green"><i class="fas fa-newspaper"></i></div><h3>Tech Blog</h3><p>Latest trends and insights.</p></div></a>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="cta-card">
+            <h2 id="ctaTitle">Ready to Transform Your Business?</h2>
+            <p id="ctaText">Join thousands of entrepreneurs on Ale Tech-solutions today.</p>
+            <a class="btn-primary" id="ctaButton" onclick="openRegisterModal()"><i class="fas fa-user-plus"></i> Create Free Account</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col"><h4>Ale Tech-solutions</h4><p style="color:var(--text-dim);font-size:0.85rem;">Building Malawi's digital future.</p><div class="social-links"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div></div>
+            <div class="footer-col"><h4>Quick Links</h4><a onclick="navigateTo('services')">Services</a><a onclick="navigateTo('directory')">Directory</a><a onclick="navigateTo('blog')">Blog</a></div>
+            <div class="footer-col"><h4>Support</h4><a onclick="navigateTo('contact')">Contact</a><a href="#">FAQ</a></div>
+            <div class="footer-col"><h4>Contact</h4><a href="#">hello@aletechsolutions.com</a><a href="#">+265 990 828 040</a></div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2026 Ale Tech-solutions. Made with ❤️ in Malawi</p></div>
+    </footer>
+
+    <!-- Register Modal -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModals()"><i class="fas fa-times"></i></button>
+            <h3>Create Account</h3>
+            <div class="form-group"><label>Full Name *</label><input type="text" id="regName" placeholder="Your name"></div>
+            <div class="form-group"><label>Email *</label><input type="email" id="regEmail" placeholder="your@email.com"></div>
+            <div class="form-group"><label>Password *</label><input type="password" id="regPassword" placeholder="Min 6 characters"></div>
+            <div class="form-group"><label>Confirm Password *</label><input type="password" id="regConfirmPass" placeholder="Confirm password"></div>
+            <div class="form-actions"><button class="btn-secondary" onclick="closeModals()">Cancel</button><button class="btn-primary" onclick="registerUser()">Create Account</button></div>
+            <p style="text-align:center;margin-top:1rem;font-size:0.85rem;color:var(--text-dim);">Have an account? <a onclick="closeModals();openLoginModal()" style="color:var(--neon-cyan);cursor:pointer;">Login</a></p>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModals()"><i class="fas fa-times"></i></button>
+            <h3>Login</h3>
+            <div class="form-group"><label>Email</label><input type="email" id="loginEmail" placeholder="your@email.com"></div>
+            <div class="form-group"><label>Password</label><input type="password" id="loginPassword" placeholder="Your password"></div>
+            <div class="form-actions"><button class="btn-secondary" onclick="closeModals()">Cancel</button><button class="btn-primary" onclick="loginUser()">Login</button></div>
+            <p style="text-align:center;margin-top:1rem;font-size:0.85rem;color:var(--text-dim);">No account? <a onclick="closeModals();openRegisterModal()" style="color:var(--neon-cyan);cursor:pointer;">Register</a></p>
+        </div>
+    </div>
+
+    <a href="https://wa.me/265990828040" class="whatsapp-float" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
+    <script src="all.min.js"></script>
+    <script>
+        // ============ NAVIGATION ============
+        function navigateTo(page) {
+            const pages = {'home':'home.html','services':'services.html','directory':'directory.html','blog':'blog.html','about':'about.html','contact':'contact.html','admin-login':'user-dashboard.html','user-dashboard':'user-dashboard.html'};
+            if(pages[page]) window.location.href = pages[page];
+        }
+
+        // ============ TOAST ============
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+        // ============ MOBILE MENU ============
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        const menuOverlay = document.getElementById('menuOverlay');
+        mobileBtn.addEventListener('click', () => {
+            const open = navLinks.classList.toggle('active');
+            menuOverlay.classList.toggle('active', open);
+            mobileBtn.innerHTML = open ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+        menuOverlay.addEventListener('click', () => {
+            navLinks.classList.remove('active'); menuOverlay.classList.remove('active'); mobileBtn.innerHTML = '<i class="fas fa-bars"></i>';
+        });
+
+        // ============ DROPDOWN ============
+        function toggleDropdown(e) {
+            e.stopPropagation();
+            document.getElementById('userDropdown').classList.toggle('active');
+        }
+        document.addEventListener('click', () => document.getElementById('userDropdown').classList.remove('active'));
+
+        // ============ AUTH ============
+        function getUserData() {
+            try { return JSON.parse(localStorage.getItem('user_data')); } catch(e) { return null; }
+        }
+        function isLoggedIn() { return localStorage.getItem('user_logged_in') === 'true' && getUserData(); }
+        function saveUserData(d) { localStorage.setItem('user_data', JSON.stringify(d)); }
+
+        function openRegisterModal() { document.getElementById('registerModal').classList.add('active'); document.body.style.overflow = 'hidden'; }
+        function openLoginModal() { document.getElementById('loginModal').classList.add('active'); document.body.style.overflow = 'hidden'; }
+        function closeModals() {
+            document.getElementById('registerModal').classList.remove('active');
+            document.getElementById('loginModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function registerUser() {
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const pass = document.getElementById('regPassword').value;
+            const confirm = document.getElementById('regConfirmPass').value;
+            if(!name||!email||!pass||!confirm) return showToast('Fill all fields!');
+            if(!email.includes('@')) return showToast('Valid email required!');
+            if(pass.length<6) return showToast('Password: 6+ characters!');
+            if(pass!==confirm) return showToast('Passwords do not match!');
+            const user = {name,email,password:pass,phone:'',location:'',bio:'',businesses:[],favorites:[],messages:[],views:0};
+            saveUserData(user);
+            localStorage.setItem('user_logged_in','true');
+            closeModals();
+            updateUI();
+            showToast('Welcome, '+name.split(' ')[0]+'!');
+        }
+
+        function loginUser() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const pass = document.getElementById('loginPassword').value;
+            const user = getUserData();
+            if(!email||!pass) return showToast('Fill all fields!');
+            if(!user||user.email!==email||user.password!==pass) return showToast('Invalid credentials!');
+            localStorage.setItem('user_logged_in','true');
+            closeModals();
+            updateUI();
+            showToast('Welcome back, '+user.name.split(' ')[0]+'!');
+        }
+
+        function handleLogout() {
+            if(confirm('Logout?')) {
+                localStorage.removeItem('user_logged_in');
+                updateUI();
+                document.getElementById('userDropdown').classList.remove('active');
+                showToast('Logged out!');
+            }
+        }
+
+        // ============ UI UPDATE ============
+        function updateUI() {
+            const user = getUserData();
+            const logged = isLoggedIn();
+            document.getElementById('navLoginBtn').style.display = logged ? 'none' : '';
+            document.getElementById('navRegisterBtn').style.display = logged ? 'none' : '';
+            document.getElementById('navUserAvatar').style.display = logged ? 'block' : 'none';
+            document.getElementById('welcomeBackBanner').classList.toggle('show', logged);
+            
+            if(logged && user) {
+                const initials = user.name.split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase();
+                document.getElementById('navInitials').textContent = initials;
+                document.getElementById('dropdownName').textContent = user.name;
+                document.getElementById('dropdownEmail').textContent = user.email;
+                document.getElementById('wbInitials').textContent = initials;
+                document.getElementById('wbName').textContent = user.name.split(' ')[0];
+                document.getElementById('heroDescription').textContent = 'Welcome back! Manage your businesses and explore opportunities.';
+                document.getElementById('ctaTitle').textContent = 'Manage Your Account';
+                document.getElementById('ctaText').textContent = 'View your dashboard, businesses, and favorites.';
+                const ctaBtn = document.getElementById('ctaButton');
+                ctaBtn.innerHTML = '<i class="fas fa-tachometer-alt"></i> Go to Dashboard';
+                ctaBtn.onclick = function(){navigateTo('user-dashboard');};
+                document.getElementById('heroButtons').innerHTML = '<a class="btn-primary" onclick="navigateTo(\'user-dashboard\')"><i class="fas fa-tachometer-alt"></i> My Dashboard</a><a class="btn-secondary" onclick="navigateTo(\'directory\')"><i class="fas fa-building"></i> Browse Directory</a>';
+            } else {
+                document.getElementById('heroDescription').textContent = 'Discover tech services, promote your business, and connect with opportunities.';
+                document.getElementById('ctaTitle').textContent = 'Ready to Transform Your Business?';
+                document.getElementById('ctaText').textContent = 'Join thousands of entrepreneurs on Ale Tech-solutions today.';
+                const ctaBtn = document.getElementById('ctaButton');
+                ctaBtn.innerHTML = '<i class="fas fa-user-plus"></i> Create Free Account';
+                ctaBtn.onclick = function(){openRegisterModal();};
+                document.getElementById('heroButtons').innerHTML = '<a class="btn-primary" onclick="navigateTo(\'services\')"><i class="fas fa-search"></i> Explore Services</a><a class="btn-secondary" onclick="navigateTo(\'directory\')"><i class="fas fa-store"></i> Browse Directory</a>';
+            }
+        }
+
+        // Modal overlay close
+        document.getElementById('registerModal').addEventListener('click',function(e){if(e.target===this)closeModals();});
+        document.getElementById('loginModal').addEventListener('click',function(e){if(e.target===this)closeModals();});
+        document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeModals();navLinks.classList.remove('active');menuOverlay.classList.remove('active');mobileBtn.innerHTML='<i class="fas fa-bars"></i>';}});
+
+        // Init
+        updateUI();
+    </script>
+</body>
+</html>

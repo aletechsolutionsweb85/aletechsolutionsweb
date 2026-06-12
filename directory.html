@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Directory - Ale Tech-solutions</title>
+    <link rel="stylesheet" href="cssall.min.css">
+    <style>
+        :root{--bg-primary:#0a0a0f;--bg-secondary:#12121a;--glass-bg:rgba(18,18,30,0.7);--glass-border:rgba(0,255,255,0.15);--neon-cyan:#00f0ff;--neon-purple:#b44dff;--neon-pink:#ff2d95;--neon-green:#39ff14;--neon-yellow:#ffd700;--text-primary:#e0e0e0;--text-secondary:#a0a0b0;--text-dim:#6a6a7a;--container-max:1400px;}
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:var(--bg-primary);color:var(--text-primary);overflow-x:hidden;line-height:1.6;}
+        .bg-grid{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.03;background-image:linear-gradient(rgba(0,240,255,0.5)1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,0.5)1px,transparent 1px);background-size:60px 60px;animation:gridMove 20s linear infinite;}
+        @keyframes gridMove{0%{transform:translate(0,0)}100%{transform:translate(60px,60px)}}
+        .navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:1rem clamp(1rem,3vw,2rem);background:var(--glass-bg);backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border);}
+        .nav-inner{max-width:var(--container-max);margin:0 auto;display:flex;justify-content:space-between;align-items:center;}
+        .logo{display:flex;align-items:center;gap:0.5rem;cursor:pointer;z-index:1001;}
+        .logo-icon{width:100px;height:100px;border:2px solid var(--neon-cyan);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--neon-cyan);}
+        .logo-text{font-size:1.4rem;font-weight:800;background:linear-gradient(135deg,var(--neon-cyan),var(--neon-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+        .nav-links{display:flex;gap:1.8rem;align-items:center;list-style:none;}
+        .nav-links a{color:var(--text-secondary);font-weight:500;font-size:0.9rem;cursor:pointer;transition:all 0.3s ease;text-decoration:none;position:relative;}
+        .nav-links a::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:2px;background:var(--neon-cyan);transition:width 0.3s ease;}
+        .nav-links a:hover,.nav-links a.active{color:var(--neon-cyan);}.nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+        .btn-nav{padding:0.45rem 1.2rem;border-radius:50px;font-weight:600;font-size:0.85rem;cursor:pointer;display:inline-block;}
+        .btn-login{color:var(--neon-cyan);border:2px solid var(--neon-cyan);}.btn-login:hover{background:var(--neon-cyan);color:#000;}
+        .btn-register{background:linear-gradient(135deg,var(--neon-purple),var(--neon-pink));color:white;}
+        .mobile-menu-btn{display:none;background:none;border:none;color:var(--text-primary);font-size:1.5rem;cursor:pointer;z-index:1001;}
+        .menu-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:998;}.menu-overlay.active{display:block;}
+        .page-header{padding:7rem clamp(1rem,3vw,2rem)1.5rem;text-align:center;}
+        .page-badge{display:inline-block;padding:0.4rem 1.2rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:50px;font-size:0.8rem;color:var(--neon-cyan);margin-bottom:1rem;letter-spacing:2px;text-transform:uppercase;}
+        .page-title{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;}.page-title .highlight{background:linear-gradient(135deg,var(--neon-cyan),var(--neon-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+        .page-description{color:var(--text-secondary);}
+        .search-section{padding:0 clamp(1rem,3vw,2rem)1.5rem;}.search-container{max-width:700px;margin:0 auto;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:50px;padding:0.4rem;display:flex;}
+        .search-container input{flex:1;background:none;border:none;padding:0.7rem 1rem;color:var(--text-primary);font-size:0.9rem;outline:none;}
+        .search-btn{padding:0.6rem 1.5rem;background:var(--neon-cyan);color:#000;border:none;border-radius:50px;font-weight:700;cursor:pointer;}
+        .stats-bar{display:flex;justify-content:center;gap:2rem;padding:1rem;flex-wrap:wrap;}.stat-item{text-align:center;}.stat-value{font-size:1.5rem;font-weight:800;background:linear-gradient(135deg,var(--neon-cyan),var(--neon-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}.stat-label{font-size:0.75rem;color:var(--text-dim);}
+        .directory-content{max-width:var(--container-max);margin:0 auto;padding:1rem clamp(1rem,3vw,2rem)3rem;display:grid;grid-template-columns:240px 1fr;gap:1.5rem;}
+        .sidebar-card{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:14px;padding:1.2rem;margin-bottom:1rem;}.sidebar-card h3{font-size:0.95rem;margin-bottom:0.8rem;}.sidebar-card h3 i{color:var(--neon-cyan);}
+        .category-list{list-style:none;}.category-list li{padding:0.45rem 0.6rem;cursor:pointer;border-radius:6px;color:var(--text-secondary);font-size:0.85rem;display:flex;justify-content:space-between;}.category-list li:hover,.category-list li.active{background:rgba(0,240,255,0.1);color:var(--neon-cyan);}
+        .results-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;}.results-count{color:var(--text-secondary);font-size:0.9rem;}.results-count span{color:var(--neon-cyan);font-weight:700;}
+        .sort-select{padding:0.4rem 0.8rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:50px;color:var(--text-primary);font-size:0.8rem;outline:none;}
+        .business-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem;}
+        .business-card{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:14px;padding:1.2rem;cursor:pointer;transition:all 0.3s ease;position:relative;}
+        .business-card:hover{border-color:var(--neon-cyan);transform:translateY(-3px);}
+        .featured-tag{position:absolute;top:0.6rem;right:0.6rem;padding:0.2rem 0.6rem;background:linear-gradient(135deg,var(--neon-purple),var(--neon-pink));border-radius:50px;font-size:0.65rem;font-weight:700;}
+        .biz-header{display:flex;gap:0.8rem;margin-bottom:0.8rem;}
+        .biz-logo{width:45px;height:45px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+        .biz-logo.tech{background:rgba(0,240,255,0.15);color:var(--neon-cyan);}.biz-logo.design{background:rgba(255,45,149,0.15);color:var(--neon-pink);}.biz-logo.marketing{background:rgba(57,255,20,0.15);color:var(--neon-green);}.biz-logo.finance{background:rgba(255,215,0,0.15);color:var(--neon-yellow);}.biz-logo.health{background:rgba(180,77,255,0.15);color:var(--neon-purple);}.biz-logo.education{background:rgba(255,107,53,0.15);color:#ff6b35;}
+        .biz-info h4{font-size:1rem;}.biz-info span{font-size:0.75rem;color:var(--neon-cyan);text-transform:uppercase;}
+        .biz-rating{color:var(--neon-yellow);font-size:0.8rem;margin:0.3rem 0;}
+        .biz-location{font-size:0.8rem;color:var(--text-dim);}.biz-contact{display:flex;gap:0.5rem;margin-top:0.8rem;}
+        .btn-call{flex:1;padding:0.5rem;background:rgba(57,255,20,0.15);border:1px solid rgba(57,255,20,0.3);color:var(--neon-green);border-radius:8px;text-align:center;font-size:0.8rem;cursor:pointer;text-decoration:none;}
+        .btn-detail{flex:1;padding:0.5rem;background:var(--neon-cyan);color:#000;border:none;border-radius:8px;text-align:center;font-size:0.8rem;cursor:pointer;font-weight:600;}
+        .footer{padding:3rem clamp(1rem,3vw,2rem)1.5rem;border-top:1px solid var(--glass-border);}.footer-grid{max-width:var(--container-max);margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2rem;}.footer-col h4{color:var(--neon-cyan);}.footer-col a{display:block;color:var(--text-dim);cursor:pointer;margin-bottom:0.5rem;font-size:0.85rem;}.footer-bottom{text-align:center;color:var(--text-dim);padding-top:1.5rem;border-top:1px solid var(--glass-border);margin-top:1.5rem;font-size:0.8rem;}
+        .whatsapp-float{position:fixed;bottom:1.5rem;right:1.5rem;z-index:999;width:50px;height:50px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:white;animation:bounce 2s infinite;}@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+        .modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:2000;display:none;align-items:center;justify-content:center;}.modal-overlay.active{display:flex;}
+        .modal{background:var(--bg-secondary);border:1px solid var(--glass-border);border-radius:16px;padding:1.5rem;max-width:450px;width:90%;position:relative;}
+        .modal-close{position:absolute;top:0.6rem;right:0.6rem;background:none;border:none;color:var(--text-primary);font-size:1.2rem;cursor:pointer;}
+        @media(max-width:1024px){.directory-content{grid-template-columns:1fr;}}
+        @media(max-width:768px){.nav-links{display:flex;position:fixed;top:0;right:-100%;width:80%;height:100vh;background:var(--bg-secondary);flex-direction:column;padding:5rem 2rem;gap:1rem;border-left:1px solid var(--glass-border);transition:right 0.3s ease;z-index:999;}.nav-links.active{right:0;}.mobile-menu-btn{display:block;}.business-grid{grid-template-columns:1fr;}}
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div><div class="menu-overlay" id="menuOverlay"></div>
+    <nav class="navbar"><div class="nav-inner"><div class="logo" onclick="navigateTo('home')"><img src="aletech-logo.png" class="logo-icon"><span class="logo-text">Ale Tech-solutions</span></div><ul class="nav-links" id="navLinks"><li><a onclick="navigateTo('home')">Home</a></li><li><a onclick="navigateTo('services')">Services</a></li><li><a class="active" onclick="navigateTo('directory')">Directory</a></li><li><a onclick="navigateTo('blog')">Blog</a></li><li><a onclick="navigateTo('about')">About</a></li><li><a onclick="navigateTo('contact')">Contact</a></li><li><a class="btn-nav btn-login" onclick="navigateTo('user-dashboard')">dashboard</a></li></ul><button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button></div></nav>
+    <section class="page-header"><span class="page-badge"><i class="fas fa-building"></i> Business Directory</span><h1 class="page-title">Discover <span class="highlight">Businesses</span></h1><p class="page-description">Find trusted companies across Malawi</p></section>
+    <div class="search-section"><div class="search-container"><input type="text" id="searchInput" placeholder="Search by name, category, or location..." onkeypress="if(event.key==='Enter')searchBiz()"><button class="search-btn" onclick="searchBiz()"><i class="fas fa-search"></i> Search</button></div></div>
+    <div class="stats-bar"><div class="stat-item"><div class="stat-value" id="totalBiz">0</div><div class="stat-label">Businesses</div></div><div class="stat-item"><div class="stat-value" id="totalCat">0</div><div class="stat-label">Categories</div></div><div class="stat-item"><div class="stat-value" id="avgRate">0</div><div class="stat-label">Avg Rating</div></div></div>
+    <div class="directory-content">
+        <aside><div class="sidebar-card"><h3><i class="fas fa-list"></i> Categories</h3><ul class="category-list" id="categoryList"><li class="active" data-category="all">All <span style="color:var(--text-dim);">0</span></li></ul></div></aside>
+        <main><div class="results-header"><div class="results-count">Showing <span id="resultCount">0</span> results</div><select class="sort-select" onchange="renderBiz(currentFilter,this.value)"><option value="recommended">Recommended</option><option value="rating">Highest Rated</option><option value="name">Name A-Z</option></select></div><div class="business-grid" id="businessGrid"></div></main>
+    </div>
+    <div class="modal-overlay" id="bizModal"><div class="modal"><button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button><h3 id="modalName" style="margin-bottom:0.5rem;"></h3><span style="color:var(--neon-cyan);font-size:0.8rem;" id="modalCat"></span><p style="color:var(--text-secondary);margin:0.8rem 0;" id="modalLoc"></p><p id="modalPhone" style="color:var(--text-dim);"></p></div></div>
+    <footer class="footer"><div class="footer-grid"><div class="footer-col"><h4>Ale Tech-solutions</h4><p style="color:var(--text-dim);font-size:0.85rem;">Building Malawi's digital future.</p></div><div class="footer-col"><h4>Links</h4><a onclick="navigateTo('services')">Services</a><a onclick="navigateTo('directory')">Directory</a></div><div class="footer-col"><h4>Contact</h4><a href="Email:hello@aletechsolutions.com">hello@aletechsolutions.com</a><a href="tel:+265990828040">cell: +265990828040</a></div></div><div class="footer-bottom"><p>&copy; 2026 Ale Tech-solutions</p></div></footer>
+    <a href="https://wa.me/265990828040" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <script src="all.min.js"></script>
+    <script>
+        function navigateTo(p){const pages={'home':'home.html','services':'services.html','directory':'directory.html','blog':'blog.html','about':'about.html','contact':'contact.html','user-dashboard':'user-dashboard.html'};if(pages[p])window.location.href=pages[p];}
+        function loadBiz(){const s=localStorage.getItem('admin_businesses');if(s)try{return JSON.parse(s)}catch(e){}return[{id:1,name:'TechPro Malawi',category:'tech',location:'Lilongwe',rating:4.9,status:'active',phone:'+265990828040'},{id:2,name:'Creative Studio',category:'design',location:'Mzuzu',rating:4.7,status:'active',phone:'+26599828040'},{id:3,name:'Digital Hub',category:'marketing',location:'Blantyre',rating:4.8,status:'pending',phone:'+265990828040'},{id:4,name:'FinTech MW',category:'finance',location:'Lilongwe',rating:4.6,status:'active',phone:'+265883634914'},{id:5,name:'HealthTech',category:'health',location:'Blantyre',rating:4.9,status:'active',phone:'+265990828040'},{id:6,name:'EduLearn',category:'education',location:'Zomba',rating:4.7,status:'active',phone:'+265990828040'},{id:7,name:'AgriTech',category:'agriculture',location:'Lilongwe',rating:4.5,status:'inactive',phone:'+265990828040'},{id:8,name:'CloudServe',category:'tech',location:'Blantyre',rating:4.8,status:'active',phone:'+265999666777'},{id:9,name:'BrandCraft',category:'design',location:'Lilongwe',rating:4.6,status:'pending',phone:'+265888999000'}];}
+        let currentFilter='all',currentSort='recommended';
+        function renderBiz(f='all',s='recommended'){
+            const all=loadBiz().filter(b=>b.status==='active'||b.status==='pending'||!b.status);
+            let filtered=f==='all'?all:all.filter(b=>b.category===f);
+            if(s==='rating')filtered.sort((a,b)=>(b.rating||0)-(a.rating||0));
+            else if(s==='name')filtered.sort((a,b)=>a.name.localeCompare(b.name));
+            document.getElementById('resultCount').textContent=filtered.length;
+            document.getElementById('totalBiz').textContent=all.length+'+';
+            const cats=[...new Set(all.map(b=>b.category).filter(Boolean))];
+            document.getElementById('totalCat').textContent=cats.length;
+            const ratings=filtered.map(b=>b.rating||4.5);
+            document.getElementById('avgRate').textContent=ratings.length?(ratings.reduce((a,b)=>a+b,0)/ratings.length).toFixed(1):'0';
+            const cl=document.getElementById('categoryList');
+            cl.innerHTML='<li class="active" data-category="all">All <span style="color:var(--text-dim);">'+all.length+'</span></li>'+cats.map(c=>'<li data-category="'+c+'">'+c.charAt(0).toUpperCase()+c.slice(1)+' <span style="color:var(--text-dim);">'+all.filter(b=>b.category===c).length+'</span></li>').join('');
+            document.getElementById('businessGrid').innerHTML=filtered.length?filtered.map((b,i)=>`<div class="business-card" onclick="openBizModal(${b.id})">${i<2?'<span class="featured-tag">Featured</span>':''}<div class="biz-header"><div class="biz-logo ${b.category||'tech'}"><i class="fas fa-building"></i></div><div class="biz-info"><h4>${b.name}</h4><span>${b.category||'General'}</span></div></div><div class="biz-rating">${'★'.repeat(Math.floor(b.rating||4.5))} ${b.rating||'N/A'}</div><div class="biz-location"><i class="fas fa-map-marker-alt"></i> ${b.location||'Malawi'}</div><div class="biz-contact"><a href="tel:${b.phone||'+265990828040'}" class="btn-call"><i class="fas fa-phone"></i> Call</a><button class="btn-detail" onclick="event.stopPropagation();openBizModal(${b.id})">Details</button></div></div>`).join(''):'<p style="text-align:center;padding:2rem;color:var(--text-dim);">No businesses found.</p>';
+        }
+        function openBizModal(id){const b=loadBiz().find(b=>b.id===id);if(!b)return;document.getElementById('modalName').textContent=b.name;document.getElementById('modalCat').textContent=b.category||'General';document.getElementById('modalLoc').innerHTML='<i class="fas fa-map-marker-alt"></i> '+b.location;document.getElementById('modalPhone').innerHTML='<i class="fas fa-phone"></i> '+b.phone;document.getElementById('bizModal').classList.add('active');}
+        function closeModal(){document.getElementById('bizModal').classList.remove('active');}
+        function searchBiz(){const q=document.getElementById('searchInput').value.toLowerCase();const all=loadBiz().filter(b=>b.status==='active'||b.status==='pending'||!b.status);const f=q?all.filter(b=>b.name.toLowerCase().includes(q)||(b.category&&b.category.includes(q))||(b.location&&b.location.toLowerCase().includes(q))):all;document.getElementById('resultCount').textContent=f.length;document.getElementById('businessGrid').innerHTML=f.length?f.map(b=>`<div class="business-card" onclick="openBizModal(${b.id})"><div class="biz-header"><div class="biz-logo ${b.category||'tech'}"><i class="fas fa-building"></i></div><div class="biz-info"><h4>${b.name}</h4><span>${b.category}</span></div></div><div class="biz-rating">★ ${b.rating}</div><div class="biz-location">${b.location}</div></div>`).join(''):'<p style="text-align:center;padding:2rem;">No results.</p>';}
+        document.getElementById('categoryList').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;document.querySelectorAll('#categoryList li').forEach(l=>l.classList.remove('active'));li.classList.add('active');currentFilter=li.dataset.category;renderBiz(currentFilter,currentSort);});
+        document.getElementById('bizModal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+        const mb=document.getElementById('mobileMenuBtn'),nl=document.getElementById('navLinks'),mo=document.getElementById('menuOverlay');
+        mb.addEventListener('click',()=>{const o=nl.classList.toggle('active');mo.classList.toggle('active',o);mb.innerHTML=o?'<i class="fas fa-times"></i>':'<i class="fas fa-bars"></i>';});
+        mo.addEventListener('click',()=>{nl.classList.remove('active');mo.classList.remove('active');mb.innerHTML='<i class="fas fa-bars"></i>';});
+        renderBiz();
+    </script>
+</body>
+</html>

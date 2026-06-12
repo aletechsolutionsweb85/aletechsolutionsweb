@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Ale Tech-solutions</title>
+    <link rel="stylesheet" href="cssall.min.css">
+    <style>
+        :root{--bg-primary:#0a0a0f;--bg-secondary:#12121a;--glass-bg:rgba(18,18,30,0.7);--glass-border:rgba(0,255,255,0.15);--neon-cyan:#00f0ff;--neon-purple:#b44dff;--neon-pink:#ff2d95;--neon-green:#39ff14;--text-primary:#e0e0e0;--text-secondary:#a0a0b0;--text-dim:#6a6a7a;--glow-cyan:0 0 20px rgba(0,240,255,0.4);--container-max:1400px;}
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:var(--bg-primary);color:var(--text-primary);overflow-x:hidden;line-height:1.6;}
+        .bg-grid{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.03;background-image:linear-gradient(rgba(0,240,255,0.5)1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,0.5)1px,transparent 1px);background-size:60px 60px;animation:gridMove 20s linear infinite;}
+        @keyframes gridMove{0%{transform:translate(0,0)}100%{transform:translate(60px,60px)}}
+        .navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:1rem clamp(1rem,3vw,2rem);background:var(--glass-bg);backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border);}
+        .nav-inner{max-width:var(--container-max);margin:0 auto;display:flex;justify-content:space-between;align-items:center;}
+        .logo{display:flex;align-items:center;gap:0.5rem;cursor:pointer;z-index:1001;}
+        .logo-icon{width:42px;height:42px;background:rgba(0,240,255,0.1);border:2px solid var(--neon-cyan);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--neon-cyan);box-shadow:var(--glow-cyan);}
+        .logo-text{font-size:1.4rem;font-weight:800;background:linear-gradient(135deg,var(--neon-cyan),var(--neon-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+        .nav-links{display:flex;gap:1.8rem;align-items:center;list-style:none;}
+        .nav-links a{color:var(--text-secondary);font-weight:500;font-size:0.9rem;cursor:pointer;transition:all 0.3s ease;text-decoration:none;position:relative;}
+        .nav-links a::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:2px;background:var(--neon-cyan);transition:width 0.3s ease;}
+        .nav-links a:hover,.nav-links a.active{color:var(--neon-cyan);}.nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+        .btn-nav{padding:0.45rem 1.2rem;border-radius:50px;font-weight:600;font-size:0.85rem;cursor:pointer;transition:all 0.3s ease;display:inline-block;}
+        .btn-login{color:var(--neon-cyan);border:2px solid var(--neon-cyan);background:transparent;}.btn-login:hover{background:var(--neon-cyan);color:#000;}
+        .btn-register{background:linear-gradient(135deg,var(--neon-purple),var(--neon-pink));color:white;}
+        .mobile-menu-btn{display:none;background:none;border:none;color:var(--text-primary);font-size:1.5rem;cursor:pointer;z-index:1001;}
+        .menu-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:998;}.menu-overlay.active{display:block;}
+        .page-header{padding:7rem clamp(1rem,3vw,2rem)2rem;text-align:center;}
+        .page-badge{display:inline-block;padding:0.4rem 1.2rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:50px;font-size:0.8rem;color:var(--neon-cyan);margin-bottom:1.5rem;letter-spacing:2px;text-transform:uppercase;}
+        .page-title{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;}.page-title .highlight{background:linear-gradient(135deg,var(--neon-cyan),var(--neon-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+        .page-description{color:var(--text-secondary);max-width:600px;margin:0.5rem auto 0;}
+        .categories-filter{max-width:1000px;margin:0 auto 2rem;display:flex;justify-content:center;flex-wrap:wrap;gap:0.6rem;padding:0 1rem;}
+        .filter-btn{padding:0.5rem 1.2rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:50px;color:var(--text-secondary);cursor:pointer;font-size:0.85rem;transition:all 0.3s ease;font-family:inherit;}
+        .filter-btn:hover,.filter-btn.active{background:rgba(0,240,255,0.1);border-color:var(--neon-cyan);color:var(--neon-cyan);}
+        .services-grid{max-width:var(--container-max);margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;padding:0 clamp(1rem,3vw,2rem);}
+        .service-card{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:18px;padding:2rem;transition:all 0.3s ease;}
+        .service-card:hover{border-color:var(--neon-cyan);transform:translateY(-5px);box-shadow:0 15px 40px rgba(0,0,0,0.4);}
+        .service-icon{width:55px;height:55px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1.2rem;}
+        .service-icon.cyan{background:rgba(0,240,255,0.15);color:var(--neon-cyan);}.service-icon.purple{background:rgba(180,77,255,0.15);color:var(--neon-purple);}.service-icon.pink{background:rgba(255,45,149,0.15);color:var(--neon-pink);}.service-icon.green{background:rgba(57,255,20,0.15);color:var(--neon-green);}.service-icon.orange{background:rgba(255,107,53,0.15);color:#ff6b35;}
+        .service-card h3{font-size:1.3rem;margin-bottom:0.5rem;}
+        .service-card p{color:var(--text-secondary);font-size:0.9rem;margin-bottom:1rem;}
+        .service-price{font-size:1.5rem;font-weight:800;background:linear-gradient(135deg,var(--neon-cyan),var(--neon-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:1rem;}
+        .btn-service{padding:0.6rem 1.5rem;background:var(--neon-cyan);color:#000;border:none;border-radius:50px;font-weight:700;cursor:pointer;font-size:0.9rem;transition:all 0.3s ease;}
+        .btn-service:hover{box-shadow:0 0 25px rgba(0,240,255,0.5);}
+        .btn-outline{background:transparent;color:var(--neon-cyan);border:2px solid var(--neon-cyan);}
+        .btn-outline:hover{background:rgba(0,240,255,0.1);box-shadow:0 0 15px rgba(0,240,255,0.2);}
+        .process-section{padding:4rem clamp(1rem,3vw,2rem);background:rgba(0,240,255,0.02);}
+        .section-header{text-align:center;margin-bottom:2.5rem;}
+        .section-tag{display:inline-block;padding:0.3rem 1rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:50px;font-size:0.8rem;color:var(--neon-purple);margin-bottom:1rem;letter-spacing:2px;}
+        .section-title{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;}
+        .section-subtitle{color:var(--text-secondary);}
+        .process-steps{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2rem;}
+        .process-step{text-align:center;}.step-number{width:65px;height:65px;border-radius:50%;background:var(--glass-bg);border:2px solid var(--neon-cyan);display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:800;margin:0 auto 1rem;color:var(--neon-cyan);}.process-step h4{font-size:1.1rem;}.process-step p{color:var(--text-secondary);font-size:0.85rem;}
+        .cta-section{padding:4rem clamp(1rem,3vw,2rem);text-align:center;}.cta-card{max-width:600px;margin:0 auto;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:24px;padding:3rem 2rem;}.cta-card h2{font-size:2rem;font-weight:800;}
+        .footer{padding:3rem clamp(1rem,3vw,2rem)1.5rem;border-top:1px solid var(--glass-border);}.footer-grid{max-width:var(--container-max);margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2rem;}.footer-col h4{color:var(--neon-cyan);margin-bottom:1rem;}.footer-col a{display:block;color:var(--text-dim);cursor:pointer;margin-bottom:0.5rem;font-size:0.85rem;}.footer-col a:hover{color:var(--neon-cyan);}.footer-bottom{max-width:var(--container-max);margin:2rem auto 0;padding-top:1.5rem;border-top:1px solid var(--glass-border);text-align:center;color:var(--text-dim);font-size:0.8rem;}
+        .whatsapp-float{position:fixed;bottom:1.5rem;right:1.5rem;z-index:999;width:50px;height:50px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:white;animation:bounce 2s infinite;}@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+        @media(max-width:768px){.nav-links{display:flex;position:fixed;top:0;right:-100%;width:80%;height:100vh;background:var(--bg-secondary);flex-direction:column;padding:5rem 2rem;gap:1rem;border-left:1px solid var(--glass-border);transition:right 0.3s ease;z-index:999;}.nav-links.active{right:0;}.mobile-menu-btn{display:block;}.services-grid{grid-template-columns:1fr;}}
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div><div class="menu-overlay" id="menuOverlay"></div>
+    <nav class="navbar"><div class="nav-inner"><div class="logo" onclick="navigateTo('home')"><img src="aletech-logo.png" class="logo-icon"><span class="logo-text">Ale Tech-solutions</span></div><ul class="nav-links" id="navLinks"><li><a onclick="navigateTo('home')">Home</a></li><li><a class="active" onclick="navigateTo('services')">Services</a></li><li><a onclick="navigateTo('directory')">Directory</a></li><li><a onclick="navigateTo('blog')">Blog</a></li><li><a onclick="navigateTo('about')">About</a></li><li><a onclick="navigateTo('contact')">Contact</a></li><li><a class="btn-nav btn-login" onclick="navigateTo('user-dashboard')">dashboard</a></li></ul><button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button></div></nav>
+    <section class="page-header"><span class="page-badge"><i class="fas fa-cogs"></i> Our Services</span><h1 class="page-title">Tech Solutions for <span class="highlight">Every Need</span></h1><p class="page-description">Comprehensive tech services to help your business thrive in the digital age.</p></section>
+    <div class="categories-filter" id="categoryFilter"><button class="filter-btn active" data-filter="all">All</button><button class="filter-btn" data-filter="development">Development</button><button class="filter-btn" data-filter="design">Design</button><button class="filter-btn" data-filter="marketing">Marketing</button><button class="filter-btn" data-filter="consulting">Consulting</button><button class="filter-btn" data-filter="support">Support</button></div>
+    <div class="services-grid" id="servicesGrid"></div>
+    <section class="process-section"><div class="section-header"><span class="section-tag">How We Work</span><h2 class="section-title">Our Simple Process</h2></div><div class="process-steps"><div class="process-step"><div class="step-number">1</div><h4>Consult</h4><p>Discuss your needs</p></div><div class="process-step"><div class="step-number">2</div><h4>Strategize</h4><p>Create a plan</p></div><div class="process-step"><div class="step-number">3</div><h4>Build</h4><p>Develop solution</p></div><div class="process-step"><div class="step-number">4</div><h4>Launch</h4><p>Deploy & support</p></div></div></section>
+    <section class="cta-section"><div class="cta-card"><h2>Need Custom Solution?</h2><p style="color:var(--text-secondary);margin:1rem 0;">Let's discuss your project.</p><button class="btn-service" onclick="navigateTo('contact')">Request Quote</button></div></section>
+    <footer class="footer"><div class="footer-grid"><div class="footer-col"><h4>Ale Tech-solutions</h4><p style="color:var(--text-dim);font-size:0.85rem;">Building Malawi's digital future.</p></div><div class="footer-col"><h4>Links</h4><a onclick="navigateTo('services')">Services</a><a onclick="navigateTo('directory')">Directory</a><a onclick="navigateTo('blog')">Blog</a></div><div class="footer-col"><h4>Support</h4><a onclick="navigateTo('contact')">Contact</a></div><div class="footer-col"><h4>Contact</h4><a href="#">hello@aletechsolutions.com</a><a href="#">+265 888 000 000</a></div></div><div class="footer-bottom"><p>&copy; 2026 Ale Tech-solutions. Made with ❤️ in Malawi</p></div></footer>
+    <a href="https://wa.me/265990828040" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <script src="all.min.js"></script>
+    <script>
+        function navigateTo(p){const pages={'home':'home.html','services':'services.html','directory':'directory.html','blog':'blog.html','about':'about.html','contact':'contact.html','user-dashboard':'user-dashboard.html'};if(pages[p])window.location.href=pages[p];}
+        function loadServices(){const s=localStorage.getItem('admin_services');if(s)try{return JSON.parse(s)}catch(e){}return[{id:1,name:'Web Development',category:'development',price:'From MK450,000',desc:'Custom websites and applications',icon:'fa-code'},{id:2,name:'Mobile Apps',category:'development',price:'From MK600,000',desc:'iOS and Android apps',icon:'fa-mobile-alt'},{id:3,name:'UI/UX Design',category:'design',price:'From MK300,000',desc:'Beautiful interfaces',icon:'fa-palette'},{id:4,name:'Digital Marketing',category:'marketing',price:'From MK200,000/mo',desc:'Online presence growth',icon:'fa-chart-line'},{id:5,name:'Business Consulting',category:'consulting',price:'From MK150,000',desc:'Strategic tech advice',icon:'fa-briefcase'},{id:6,name:'24/7 Support',category:'support',price:'From MK100,000/mo',desc:'Round-the-clock help',icon:'fa-headset'},{id:7,name:'Cloud Services',category:'development',price:'Custom Quote',desc:'Scalable infrastructure',icon:'fa-cloud'},{id:8,name:'Branding',category:'design',price:'From MK250,000',desc:'Memorable identity',icon:'fa-fingerprint'},{id:9,name:'SEO',category:'marketing',price:'From MK180,000/mo',desc:'Search rankings',icon:'fa-search'}];}
+        const colors=['cyan','purple','pink','green','orange'];let filter='all';
+        function render(f='all'){const s=loadServices().filter(s=>s.status!=='inactive');const f_s=f==='all'?s:s.filter(s=>s.category===f);document.getElementById('servicesGrid').innerHTML=f_s.length?f_s.map((s,i)=>`<div class="service-card"><div class="service-icon ${colors[i%5]}"><i class="fas ${s.icon||'fa-code'}"></i></div><h3>${s.name}</h3><p>${s.desc||''}</p><div class="service-price">${s.price||'Contact Us'}</div><button class="btn-service btn-outline" onclick="navigateTo('contact')">Learn More</button></div>`).join(''):'<p style="text-align:center;padding:2rem;color:var(--text-dim);">No services found.</p>';}
+        document.getElementById('categoryFilter').addEventListener('click',e=>{if(e.target.classList.contains('filter-btn')){document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));e.target.classList.add('active');filter=e.target.dataset.filter;render(filter);}});
+        const mb=document.getElementById('mobileMenuBtn'),nl=document.getElementById('navLinks'),mo=document.getElementById('menuOverlay');
+        mb.addEventListener('click',()=>{const o=nl.classList.toggle('active');mo.classList.toggle('active',o);mb.innerHTML=o?'<i class="fas fa-times"></i>':'<i class="fas fa-bars"></i>';});
+        mo.addEventListener('click',()=>{nl.classList.remove('active');mo.classList.remove('active');mb.innerHTML='<i class="fas fa-bars"></i>';});
+        render();
+    </script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Ale Tech-solutions</title>
+    <link rel="stylesheet" href="cssall.min.css">
+    <style>
+        :root{--bg-primary:#0a0a0f;--bg-secondary:#12121a;--glass-bg:rgba(18,18,30,0.7);--glass-border:rgba(0,255,255,0.15);--neon-cyan:#00f0ff;--neon-purple:#b44dff;--neon-pink:#ff2d95;--neon-green:#39ff14;--text-primary:#e0e0e0;--text-secondary:#a0a0b0;--text-dim:#6a6a7a;--container-max:1000px;}
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:var(--bg-primary);color:var(--text-primary);overflow-x:hidden;line-height:1.6;}
+        .bg-grid{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.03;background-image:linear-gradient(rgba(0,240,255,0.5)1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,0.5)1px,transparent 1px);background-size:60px 60px;animation:gridMove 20s linear infinite;}
+        @keyframes gridMove{0%{transform:translate(0,0)}100%{transform:translate(60px,60px)}}
+        .navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:1rem clamp(1rem,3vw,2rem);background:var(--glass-bg);backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border);}
+        .nav-inner{max-width:var(--container-max);margin:0 auto;display:flex;justify-content:space-between;align-items:center;}
+        .logo{display:flex;align-items:center;gap:0.5rem;cursor:pointer;z-index:1001;}.logo-icon{width:100px;height:100px;border:2px solid var(--neon-cyan);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--neon-cyan);}.logo-text{font-size:1.4rem;font-weight:800;background:linear-gradient(135deg,var(--neon-cyan),var(--neon-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+        .nav-links{display:flex;gap:1.8rem;align-items:center;list-style:none;}.nav-links a{color:var(--text-secondary);font-weight:500;font-size:0.9rem;cursor:pointer;text-decoration:none;position:relative;transition:all 0.3s ease;}.nav-links a::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:2px;background:var(--neon-cyan);transition:width 0.3s ease;}.nav-links a:hover,.nav-links a.active{color:var(--neon-cyan);}.nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+        .btn-nav{padding:0.45rem 1.2rem;border-radius:50px;font-weight:600;font-size:0.85rem;cursor:pointer;display:inline-block;}.btn-login{color:var(--neon-cyan);border:2px solid var(--neon-cyan);}
+        .mobile-menu-btn{display:none;background:none;border:none;color:var(--text-primary);font-size:1.5rem;cursor:pointer;z-index:1001;}
+        .menu-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:998;}.menu-overlay.active{display:block;}
+        .page-header{padding:7rem clamp(1rem,3vw,2rem)2rem;text-align:center;}.page-badge{display:inline-block;padding:0.4rem 1.2rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:50px;font-size:0.8rem;color:var(--neon-cyan);margin-bottom:1rem;letter-spacing:2px;}.page-title{font-size:clamp(2rem,5vw,3rem);font-weight:900;}.page-title .highlight{background:linear-gradient(135deg,var(--neon-cyan),var(--neon-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+        .contact-content{max-width:var(--container-max);margin:0 auto;padding:1rem clamp(1rem,3vw,2rem)4rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem;}
+        .contact-info{display:grid;gap:1rem;}
+        .info-card{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:14px;padding:1.5rem;display:flex;gap:1rem;align-items:flex-start;}.info-icon{width:45px;height:45px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;background:rgba(0,240,255,0.15);color:var(--neon-cyan);}.info-text h4{font-size:1rem;margin-bottom:0.2rem;}.info-text p{color:var(--text-secondary);font-size:0.85rem;}
+        .contact-form{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:16px;padding:2rem;}
+        .form-group{margin-bottom:1rem;}.form-group label{display:block;margin-bottom:0.3rem;color:var(--text-secondary);font-size:0.85rem;}.form-group input,.form-group textarea{width:100%;padding:0.7rem 1rem;background:rgba(255,255,255,0.05);border:1px solid var(--glass-border);border-radius:8px;color:var(--text-primary);font-size:0.9rem;outline:none;font-family:inherit;}.form-group textarea{resize:vertical;min-height:120px;}.form-group input:focus,.form-group textarea:focus{border-color:var(--neon-cyan);}
+        .btn-submit{width:100%;padding:0.8rem;background:linear-gradient(135deg,var(--neon-cyan),#0099ff);color:#000;border:none;border-radius:8px;font-weight:700;font-size:1rem;cursor:pointer;transition:all 0.3s ease;}.btn-submit:hover{box-shadow:0 0 25px rgba(0,240,255,0.4);}
+        .toast{position:fixed;top:1.5rem;right:1.5rem;z-index:3000;padding:0.8rem 1.5rem;border-radius:10px;background:var(--glass-bg);border:1px solid var(--neon-cyan);color:var(--neon-cyan);font-weight:600;display:none;}
+        .toast.show{display:block;animation:slideIn 0.3s ease;}@keyframes slideIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+        .footer{padding:3rem clamp(1rem,3vw,2rem)1.5rem;border-top:1px solid var(--glass-border);}.footer-grid{max-width:var(--container-max);margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2rem;}.footer-col h4{color:var(--neon-cyan);}.footer-col a{display:block;color:var(--text-dim);cursor:pointer;margin-bottom:0.5rem;font-size:0.85rem;}.footer-bottom{text-align:center;color:var(--text-dim);padding-top:1.5rem;border-top:1px solid var(--glass-border);margin-top:1.5rem;font-size:0.8rem;}
+        .whatsapp-float{position:fixed;bottom:1.5rem;right:1.5rem;z-index:999;width:50px;height:50px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:white;animation:bounce 2s infinite;}@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+        @media(max-width:768px){.nav-links{display:flex;position:fixed;top:0;right:-100%;width:80%;height:100vh;background:var(--bg-secondary);flex-direction:column;padding:5rem 2rem;gap:1rem;border-left:1px solid var(--glass-border);transition:right 0.3s ease;z-index:999;}.nav-links.active{right:0;}.mobile-menu-btn{display:block;}.contact-content{grid-template-columns:1fr;}}
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div><div class="menu-overlay" id="menuOverlay"></div>
+    <nav class="navbar"><div class="nav-inner"><div class="logo" onclick="navigateTo('home')"><img src="aletech-logo.png" class="logo-icon"><span class="logo-text">Ale Tech-solutions</span></div><ul class="nav-links" id="navLinks"><li><a onclick="navigateTo('home')">Home</a></li><li><a onclick="navigateTo('services')">Services</a></li><li><a onclick="navigateTo('directory')">Directory</a></li><li><a onclick="navigateTo('blog')">Blog</a></li><li><a onclick="navigateTo('about')">About</a></li><li><a class="active" onclick="navigateTo('contact')">Contact</a></li><li><a class="btn-nav btn-login" onclick="navigateTo('user-dashboard')">Dashboard</a></li></ul><button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button></div></nav>
+    <section class="page-header"><span class="page-badge"><i class="fas fa-envelope"></i> Get In Touch</span><h1 class="page-title">Contact <span class="highlight">Us</span></h1><p style="color:var(--text-secondary);">We'd love to hear from you</p></section>
+    <div class="contact-content">
+        <div class="contact-info">
+            <div class="info-card"><div class="info-icon"><i class="fas fa-map-marker-alt"></i></div><div class="info-text"><h4>Our Office</h4><p>Lilongwe, Malawi</p></div></div>
+            <div class="info-card"><div class="info-icon"><i class="fas fa-phone"></i></div><div class="info-text"><h4>Phone</h4><p>+265 990 828 040</p></div></div>
+            <div class="info-card"><div class="info-icon"><i class="fas fa-envelope"></i></div><div class="info-text"><h4>Email</h4><p>hello@aletechsolutions.com</p></div></div>
+            <div class="info-card"><div class="info-icon"><i class="fas fa-clock"></i></div><div class="info-text"><h4>Working Hours</h4><p>Mon-Fri: 8AM-5PM<br>Sat: 9AM-1PM</p></div></div>
+        </div>
+        <form class="contact-form" onsubmit="handleContact(event)" action="malto:alexeliaspaul72@gmail.com">
+            <div class="form-group"><label>Full Name *</label><input type="text" id="contactName" placeholder="Your name" required></div>
+            <div class="form-group"><label>Email *</label><input type="email" id="contactEmail" placeholder="your@email.com" required></div>
+            <div class="form-group"><label>Subject</label><input type="text" id="contactSubject" placeholder="How can we help?"></div>
+            <div class="form-group"><label>Message *</label><textarea id="contactMessage" placeholder="Your message..." required></textarea></div>
+            <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Send Message</button>
+        </form>
+    </div>
+    <footer class="footer"><div class="footer-grid"><div class="footer-col"><h4>Ale Tech-solutions</h4><p style="color:var(--text-dim);font-size:0.85rem;">Building Malawi's digital future.</p></div><div class="footer-col"><h4>Links</h4><a onclick="navigateTo('services')">Services</a><a onclick="navigateTo('directory')">Directory</a></div><div class="footer-col"><h4>Contact</h4><a href="#"><i class="fas fa-envelope"></i> hello@aletechsolutions.com</a><a href="tel:+265990828040"><i class="fas fa-phone"></i> +265 990 828 040</a></div></div><div class="footer-bottom"><p>&copy; 2026 Ale Tech-solutions</p></div></footer>
+    <a href="https://wa.me/265990828040" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <div class="toast" id="toast"></div>
+    <script src="all.min.js"></script>
+    <script>
+        function navigateTo(p){const pages={'home':'home.html','services':'services.html','directory':'directory.html','blog':'blog.html','about':'about.html','contact':'contact.html','user-dashboard':'user-dashboard.html'};if(pages[p])window.location.href=pages[p];}
+        function handleContact(e){e.preventDefault();const n=document.getElementById('contactName').value.trim();const em=document.getElementById('contactEmail').value.trim();const msg=document.getElementById('contactMessage').value.trim();if(!n||!em||!msg)return showToast('Please fill all required fields!');showToast('Message sent successfully! We\'ll get back to you soon.');e.target.reset();}
+        function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);}
+        const mb=document.getElementById('mobileMenuBtn'),nl=document.getElementById('navLinks'),mo=document.getElementById('menuOverlay');
+        mb.addEventListener('click',()=>{const o=nl.classList.toggle('active');mo.classList.toggle('active',o);mb.innerHTML=o?'<i class="fas fa-times"></i>':'<i class="fas fa-bars"></i>';});
+        mo.addEventListener('click',()=>{nl.classList.remove('active');mo.classList.remove('active');mb.innerHTML='<i class="fas fa-bars"></i>';});
+    </script>
+</body>
+</html>
